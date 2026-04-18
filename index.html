@@ -1,0 +1,752 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#0a3d2e;--g2:#0f5c43;--g3:#1a7a5a;--g4:#2ea87a;--g5:#4fd4a0;
+  --cream:#f8f5ef;--warm:#f0e8d8;--gold:#c9a84c;--gold2:#e8c66a;
+  --text:#1a1a18;--text2:#4a4a42;--text3:#7a7a70;
+  --card:#ffffff;--border:rgba(10,61,46,.12);
+  --shadow:0 4px 24px rgba(10,61,46,.08);
+  --r:14px;--rs:8px;
+  --ff-head:'Playfair Display',Georgia,serif;
+  --ff-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--ff-body);background:var(--cream);color:var(--text);min-height:100vh}
+.app{max-width:900px;margin:0 auto;padding:16px;min-height:100vh}
+
+/* HEADER */
+.top-bar{background:var(--g1);border-radius:var(--r);padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.top-bar::before{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(79,212,160,.18) 0%,transparent 70%);pointer-events:none}
+.top-bar::after{content:'';position:absolute;right:60px;bottom:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);pointer-events:none}
+.logo-ring{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g4),var(--g5));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 3px rgba(79,212,160,.25)}
+.logo-ring svg{width:22px;height:22px}
+.top-text h1{font-family:var(--ff-head);font-size:clamp(14px,3vw,18px);font-weight:600;color:#fff;letter-spacing:.2px}
+.top-text p{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;font-weight:300}
+.top-badge{margin-left:auto;background:rgba(79,212,160,.15);border:1px solid rgba(79,212,160,.3);color:var(--g5);font-size:10px;padding:4px 10px;border-radius:20px;white-space:nowrap;font-weight:500}
+
+/* HOME NAV */
+.nav-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:6px}
+@media(min-width:600px){.nav-grid{grid-template-columns:repeat(4,1fr)}}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;cursor:pointer;text-align:left;transition:all .2s;position:relative;overflow:hidden}
+.nav-card::before{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--warm);transition:transform .3s}
+.nav-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--g3)}
+.nav-card:hover::before{transform:scale(1.5)}
+.nav-card .nc-ico{font-size:26px;margin-bottom:10px;display:block;position:relative;z-index:1}
+.nav-card h3{font-size:12px;font-weight:500;color:var(--text);line-height:1.35;position:relative;z-index:1}
+.nav-card p{font-size:10px;color:var(--text3);margin-top:4px;position:relative;z-index:1;font-weight:300}
+.nav-card .nc-num{position:absolute;top:12px;right:12px;font-size:10px;font-weight:500;color:var(--g3);background:rgba(79,212,160,.1);padding:2px 7px;border-radius:20px;z-index:1}
+
+/* PANEL */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:clamp(14px,4vw,22px);box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.panel-title{font-family:var(--ff-head);font-size:clamp(14px,3vw,17px);font-weight:500;color:var(--g1);display:flex;align-items:center;gap:8px}
+.panel-title span{font-size:18px}
+.head-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--warm);border-radius:var(--rs);padding:4px}
+.tab{flex:1;padding:7px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:none;background:none;color:var(--text2);font-family:var(--ff-body);font-weight:400;transition:all .15s;white-space:nowrap}
+.tab.on{background:var(--g1);color:#fff;font-weight:500}
+
+/* FORMS */
+.fg{display:grid;gap:10px;margin-bottom:10px}
+.fg.c2{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.fg.c3{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fld label{display:block;font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.fld input,.fld select,.fld textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:var(--rs);font-size:13px;background:#fff;color:var(--text);font-family:var(--ff-body);transition:border-color .15s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 3px rgba(15,92,67,.08)}
+.fld textarea{resize:vertical;min-height:64px}
+
+/* BUTTONS */
+.btn-p{background:var(--g1);color:#fff;border:none;border-radius:var(--rs);padding:9px 18px;font-size:13px;cursor:pointer;font-family:var(--ff-body);font-weight:500;transition:all .15s}
+.btn-p:hover{background:var(--g2)}
+.btn-s{background:var(--warm);color:var(--text);border:1px solid var(--border);border-radius:var(--rs);padding:9px 18px;font-size:13px;cursor:pointer;font-family:var(--ff-body)}
+.btn-s:hover{background:#e8dcc8}
+.btn-d{background:#FEF0F0;color:#c0392b;border:none;border-radius:var(--rs);padding:6px 11px;font-size:11px;cursor:pointer;font-weight:500}
+.btn-d:hover{background:#fde0e0}
+.btn-pdf{background:var(--g1);color:var(--g5);border:1px solid rgba(79,212,160,.3);border-radius:var(--rs);padding:7px 13px;font-size:11px;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.btn-edit{background:#f0f6f3;color:var(--g1);border:none;border-radius:var(--rs);padding:5px 10px;font-size:11px;cursor:pointer;font-weight:500}
+.btn-back{background:none;border:1px solid var(--border);border-radius:var(--rs);padding:7px 13px;font-size:12px;cursor:pointer;color:var(--text2)}
+.brow{display:flex;gap:8px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+
+/* TABLE */
+.tw{overflow-x:auto;margin-top:10px;border-radius:var(--rs);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--g1);color:rgba(255,255,255,.7);padding:9px 10px;text-align:left;font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+th:first-child{border-radius:7px 0 0 0}th:last-child{border-radius:0 7px 0 0}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--warm)}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500}
+.b-g{background:#e8f5ee;color:#1a6b3c}
+.b-a{background:#fef3e2;color:#92600a}
+.b-b{background:#e8f0fe;color:#1a4fa3}
+
+/* MESSAGES */
+.msg{padding:9px 13px;border-radius:var(--rs);font-size:12px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.m-s{background:#e8f5ee;color:#1a6b3c;border:1px solid #b6e2c8}
+.m-e{background:#fef0f0;color:#c0392b;border:1px solid #f5c0c0}
+.m-i{background:#e8f0fe;color:#1a4fa3;border:1px solid #b3c7f5}
+
+/* SEARCH ROW */
+.srow{display:flex;gap:8px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap}
+.srow .fld{flex:1;min-width:180px}
+
+/* VOLUNTEER CARD (asistencia) */
+.vol-card{background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:var(--r);padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;color:#fff}
+.vol-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--g5);flex-shrink:0;background:var(--g2)}
+.vol-avatar-ph{width:60px;height:60px;border-radius:50%;background:rgba(79,212,160,.2);border:2px solid rgba(79,212,160,.4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--g5);font-family:var(--ff-head)}
+.vol-info h4{font-family:var(--ff-head);font-size:15px;font-weight:500}
+.vol-info p{font-size:11px;opacity:.65;margin-top:3px;font-weight:300}
+
+/* SECTION TITLE */
+.stitle{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* PHOTO UPLOAD */
+.photo-area{border:2px dashed var(--border);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;background:var(--warm)}
+.photo-area:hover{border-color:var(--g3);background:#edf5f0}
+.photo-area input{display:none}
+.photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--g4);margin:0 auto 8px;display:block}
+.photo-placeholder{width:64px;height:64px;border-radius:50%;background:rgba(15,92,67,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:28px}
+
+/* LOGIN */
+.login-wrap{max-width:360px;margin:2rem auto}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.login-card::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(15,92,67,.07) 0%,transparent 70%)}
+.login-card h2{font-family:var(--ff-head);font-size:20px;font-weight:500;margin-bottom:6px;color:var(--g1)}
+.login-card .sub{font-size:12px;color:var(--text3);margin-bottom:22px;font-weight:300}
+.login-icon{width:52px;height:52px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+
+/* EMPTY */
+.empty{text-align:center;padding:28px;color:var(--text3);font-size:13px;font-style:italic}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card);border-radius:var(--r);padding:22px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h3{font-family:var(--ff-head);font-size:17px;font-weight:500;margin-bottom:14px;color:var(--g1)}
+
+/* HIST TABLE COMPACT */
+.hist-row{display:grid;grid-template-columns:90px 1fr 70px 70px;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;align-items:center}
+.hist-row:last-child{border-bottom:none}
+.hist-head{font-size:10px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+
+/* SYNC INDICATOR */
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--g5);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* COUNTER CHIPS */
+.chip{background:rgba(79,212,160,.15);color:var(--g2);font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;border:1px solid rgba(79,212,160,.3)}
+
+/* DECORATIVE BAR */
+.deco-bar{height:3px;background:linear-gradient(90deg,var(--g3),var(--g5),var(--gold2));border-radius:3px;margin-bottom:18px;opacity:.7}
+
+@media(max-width:480px){
+  .app{padding:10px}
+  .tabs{overflow-x:auto}
+  .tab{white-space:nowrap;flex:none;min-width:80px}
+  .head-actions{width:100%}
+  table{font-size:11px}
+  th,td{padding:7px 7px}
+}
+</style>
+
+<div class="app" id="app">
+
+<div class="top-bar">
+  <div class="logo-ring">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#4fd4a0" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#4fd4a0" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="rgba(79,212,160,.5)" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+  <div class="top-text">
+    <h1>Sistema de Voluntarios</h1>
+    <p id="subtitle">Selecciona una sección para comenzar</p>
+  </div>
+  <div class="top-badge"><span class="sync-dot"></span> En línea</div>
+</div>
+
+<div id="home-screen">
+  <div class="deco-bar"></div>
+  <div class="nav-grid" id="nav-grid">
+    <div class="nav-card" onclick="goTo('cartas')">
+      <div class="nc-num" id="cnt-cartas">0</div>
+      <span class="nc-ico">✉️</span>
+      <h3>Entrega de Cartas a Parroquias</h3>
+      <p>Registrar envíos y actividades</p>
+    </div>
+    <div class="nav-card" onclick="goTo('asistencia')">
+      <div class="nc-num" id="cnt-asist">0</div>
+      <span class="nc-ico">📋</span>
+      <h3>Asistencia del Personal</h3>
+      <p>Marcar asistencia con DUI</p>
+    </div>
+    <div class="nav-card" onclick="goTo('inventario')">
+      <div class="nc-num" id="cnt-vols">0</div>
+      <span class="nc-ico">👥</span>
+      <h3>Inventario de Voluntarios</h3>
+      <p>Agregar y consultar voluntarios</p>
+    </div>
+    <div class="nav-card" onclick="goTo('admin-login')">
+      <span class="nc-ico">⚙️</span>
+      <h3>Administrador</h3>
+      <p>Gestión completa del sistema</p>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="panel-admin-login" style="display:none">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 1l3 6 7 1-5 5 1.5 7L12 17l-6.5 3.5L7 13.5 2 8.5l7-1z" stroke="var(--g5)" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <h2>Acceso Administrativo</h2>
+      <p class="sub">Ingresa tus credenciales para continuar</p>
+      <div id="msg-login"></div>
+      <div class="fg" style="margin-bottom:10px">
+        <div class="fld"><label>Usuario</label><input type="text" id="log-user" placeholder="Nombre de usuario"></div>
+        <div class="fld"><label>Contraseña</label><input type="password" id="log-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      </div>
+      <div class="brow" style="justify-content:space-between">
+        <button class="btn-s" onclick="goHome()">← Volver</button>
+        <button class="btn-p" onclick="doLogin()">Ingresar →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARTAS -->
+<div id="panel-cartas" style="display:none">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><span>✉️</span> Cartas a Parroquias</div>
+      <div class="head-actions">
+        <button class="btn-pdf" onclick="printPDF('cartas')">⬇ Exportar PDF</button>
+        <button class="btn-back" onclick="goHome()">← Inicio</button>
+      </div>
+    </div>
+    <div id="msg-cartas"></div>
+    <div class="tabs">
+      <button class="tab on" onclick="stab('cartas','form',this)">Registrar</button>
+      <button class="tab" onclick="stab('cartas','list',this);renderCartas()">Listado</button>
+    </div>
+    <div id="cartas-form">
+      <div class="fg c2">
+        <div class="fld"><label>ID de Carta *</label><input id="c-id" placeholder="CART-001"></div>
+        <div class="fld"><label>Parroquia *</label><input id="c-par" placeholder="Nombre de la parroquia"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Diócesis *</label><input id="c-dio" placeholder="Nombre de la diócesis"></div>
+        <div class="fld"><label>Actividad *</label><input id="c-act" placeholder="Tipo de actividad"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Fecha de entrega</label><input type="date" id="c-fecha"></div>
+        <div class="fld"><label>Estado</label><select id="c-est"><option>Pendiente</option><option>Entregada</option><option>Confirmada</option></select></div>
+      </div>
+      <div class="fg"><div class="fld"><label>Notas</label><textarea id="c-notas" placeholder="Descripción o detalles..."></textarea></div></div>
+      <div class="brow">
+        <button class="btn-s" onclick="clrF('c-id','c-par','c-dio','c-act','c-notas')">Limpiar</button>
+        <button class="btn-p" onclick="saveCarta()">Guardar carta</button>
+      </div>
+    </div>
+    <div id="cartas-list" style="display:none">
+      <div class="srow"><div class="fld"><label>Buscar</label><input id="q-cartas" oninput="renderCartas()" placeholder="ID, parroquia, diócesis..."></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>Parroquia</th><th>Diócesis</th><th>Actividad</th><th>Fecha</th><th>Estado</th></tr></thead>
+        <tbody id="tb-cartas"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ASISTENCIA -->
+<div id="panel-asistencia" style="display:none">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><span>📋</span> Asistencia del Personal</div>
+      <div class="head-actions">
+        <button class="btn-pdf" onclick="printPDF('asistencia')">⬇ Exportar PDF</button>
+        <button class="btn-back" onclick="goHome()">← Inicio</button>
+      </div>
+    </div>
+    <div id="msg-asist"></div>
+    <div class="srow">
+      <div class="fld"><label>Número de DUI</label><input id="asist-dui" placeholder="00000000-0" maxlength="10"></div>
+      <button class="btn-p" onclick="buscarAsist()">Verificar →</button>
+    </div>
+    <div id="asist-result" style="display:none">
+      <div id="asist-volcard" class="vol-card"></div>
+      <div class="stitle">Registrar asistencia</div>
+      <div class="fg c2">
+        <div class="fld"><label>Fecha</label><input type="date" id="asist-fecha"></div>
+        <div class="fld"><label>Actividad / Evento</label><input id="asist-ev" placeholder="Nombre del evento"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Hora entrada</label><input type="time" id="asist-ent"></div>
+        <div class="fld"><label>Hora salida</label><input type="time" id="asist-sal"></div>
+      </div>
+      <div class="brow"><button class="btn-p" onclick="guardarAsist()">✓ Marcar asistencia</button></div>
+      <div class="stitle">Historial de este voluntario</div>
+      <div class="tw"><table>
+        <thead><tr><th>Fecha</th><th>Actividad</th><th>Entrada</th><th>Salida</th></tr></thead>
+        <tbody id="tb-asist-h"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTARIO -->
+<div id="panel-inventario" style="display:none">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><span>👥</span> Inventario de Voluntarios</div>
+      <div class="head-actions">
+        <button class="btn-pdf" onclick="printPDF('inventario')">⬇ Exportar PDF</button>
+        <button class="btn-back" onclick="goHome()">← Inicio</button>
+      </div>
+    </div>
+    <div id="msg-inv"></div>
+    <div class="tabs">
+      <button class="tab on" onclick="stab('inv','add',this)">Agregar</button>
+      <button class="tab" onclick="stab('inv','list',this);renderInv('tb-inv','q-inv')">Voluntarios</button>
+    </div>
+    <div id="inv-add">
+      <div class="fg c2">
+        <div class="fld"><label>ID de Voluntario *</label><input id="v-id" placeholder="VOL-001"></div>
+        <div class="fld"><label>DUI *</label><input id="v-dui" placeholder="00000000-0" maxlength="10"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Nombres *</label><input id="v-nom" placeholder="Nombres"></div>
+        <div class="fld"><label>Apellidos *</label><input id="v-ape" placeholder="Apellidos"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Teléfono</label><input id="v-tel" placeholder="0000-0000"></div>
+        <div class="fld"><label>Correo electrónico</label><input type="email" id="v-email" placeholder="correo@ejemplo.com"></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Parroquia / Zona</label><input id="v-par" placeholder="Parroquia asignada"></div>
+        <div class="fld"><label>Estado</label><select id="v-est"><option>Activo</option><option>Inactivo</option><option>En espera</option></select></div>
+      </div>
+      <div class="fg c2">
+        <div class="fld"><label>Área de voluntariado</label>
+          <select id="v-area" onchange="toggleOtro()"><option>Logística</option><option>Atención al público</option><option>Comunicaciones</option><option>Salud</option><option>Educación</option><option>Otro</option></select>
+        </div>
+        <div class="fld" id="v-otro-wrap" style="display:none"><label>Especificar área</label><input id="v-otro" placeholder="Describe el área..."></div>
+      </div>
+      <div class="stitle">Foto del voluntario <span style="font-size:10px;font-weight:300;text-transform:none;letter-spacing:0">(recomendado desde computadora)</span></div>
+      <div class="photo-area" onclick="document.getElementById('v-foto-input').click()">
+        <input type="file" id="v-foto-input" accept="image/*" onchange="previewFoto(this)">
+        <div id="foto-preview-wrap">
+          <div class="photo-placeholder">📷</div>
+          <p style="font-size:12px;color:var(--text3)">Haz clic para subir foto</p>
+          <p style="font-size:10px;color:var(--text3);margin-top:3px">JPG, PNG — máx. 1MB</p>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:10px"><div class="fld"><label>Observaciones</label><textarea id="v-obs" placeholder="Notas adicionales..."></textarea></div></div>
+      <div class="brow">
+        <button class="btn-s" onclick="clrF('v-id','v-dui','v-nom','v-ape','v-tel','v-email','v-par','v-obs','v-otro');resetFoto()">Limpiar</button>
+        <button class="btn-p" onclick="saveVol()">Guardar voluntario</button>
+      </div>
+    </div>
+    <div id="inv-list" style="display:none">
+      <div class="srow"><div class="fld"><label>Buscar</label><input id="q-inv" oninput="renderInv('tb-inv','q-inv')" placeholder="ID, nombre, DUI, área..."></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>DUI</th><th>Nombre</th><th>Área</th><th>Parroquia</th><th>Estado</th></tr></thead>
+        <tbody id="tb-inv"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="panel-admin" style="display:none">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><span>⚙️</span> Panel Administrador</div>
+      <div class="head-actions">
+        <span class="chip">cristofonia</span>
+        <button class="btn-back" onclick="cerrarSesion()">Salir</button>
+      </div>
+    </div>
+    <div id="msg-admin"></div>
+    <div class="tabs">
+      <button class="tab on" onclick="stab('admin','vols',this);renderInv('tb-adv','q-adv')">Voluntarios</button>
+      <button class="tab" onclick="stab('admin','asist',this);renderAdminAsist()">Asistencias</button>
+      <button class="tab" onclick="stab('admin','cartas',this);renderAdminCartas()">Cartas</button>
+    </div>
+    <div id="admin-vols">
+      <div class="srow">
+        <div class="fld"><label>Buscar voluntario</label><input id="q-adv" oninput="renderInv('tb-adv','q-adv')" placeholder="ID, DUI, nombre..."></div>
+        <button class="btn-pdf" onclick="printPDF('admin-vols')">⬇ PDF</button>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>Foto</th><th>ID</th><th>DUI</th><th>Nombre</th><th>Área</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tb-adv"></tbody>
+      </table></div>
+    </div>
+    <div id="admin-asist" style="display:none">
+      <div class="stitle">Agregar asistencia manual</div>
+      <div class="srow">
+        <div class="fld"><label>Buscar por DUI, ID o nombre</label><input id="q-adm-asist" oninput="searchAdmAsist()" placeholder="DUI, ID o nombre..."></div>
+      </div>
+      <div id="adm-asist-found" style="display:none">
+        <div id="adm-asist-card" class="vol-card"></div>
+        <div class="fg c2" style="margin-top:10px">
+          <div class="fld"><label>Fecha</label><input type="date" id="aa-fecha"></div>
+          <div class="fld"><label>Actividad</label><input id="aa-ev" placeholder="Nombre del evento"></div>
+        </div>
+        <div class="fg c2">
+          <div class="fld"><label>Entrada</label><input type="time" id="aa-ent"></div>
+          <div class="fld"><label>Salida</label><input type="time" id="aa-sal"></div>
+        </div>
+        <div class="brow"><button class="btn-p" onclick="guardarAsistAdmin()">Registrar asistencia</button></div>
+      </div>
+      <div class="stitle" style="margin-top:1.25rem">Todas las asistencias</div>
+      <button class="btn-pdf" style="margin-bottom:8px" onclick="printPDF('admin-asist')">⬇ PDF asistencias</button>
+      <div class="tw"><table>
+        <thead><tr><th>DUI</th><th>Voluntario</th><th>Fecha</th><th>Actividad</th><th>Entrada</th><th>Salida</th><th></th></tr></thead>
+        <tbody id="tb-adm-asist"></tbody>
+      </table></div>
+    </div>
+    <div id="admin-cartas" style="display:none">
+      <button class="btn-pdf" style="margin-bottom:8px" onclick="printPDF('admin-cartas')">⬇ PDF cartas</button>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>Parroquia</th><th>Diócesis</th><th>Actividad</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tb-adm-cartas"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL EDIT -->
+<div id="modal-bg" class="modal-bg">
+  <div class="modal">
+    <h3 id="modal-t"></h3>
+    <div id="modal-body"></div>
+    <div class="brow">
+      <button class="btn-s" onclick="closeModal()">Cancelar</button>
+      <button class="btn-p" onclick="saveEdit()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEYS={vols:'sv_voluntarios',cartas:'sv_cartas',asist:'sv_asistencias'};
+let db={voluntarios:[],cartas:[],asistencias:[]};
+let editTarget=null,asistDui=null,admAsistDui=null,fotoDataUrl='';
+
+async function loadDB(){
+  try{
+    const [rv,rc,ra]=await Promise.all([
+      window.storage.get(KEYS.vols),
+      window.storage.get(KEYS.cartas),
+      window.storage.get(KEYS.asist)
+    ]);
+    if(rv)db.voluntarios=JSON.parse(rv.value)||[];
+    if(rc)db.cartas=JSON.parse(rc.value)||[];
+    if(ra)db.asistencias=JSON.parse(ra.value)||[];
+  }catch(e){}
+  updateCounters();
+}
+async function saveVols(){try{await window.storage.set(KEYS.vols,JSON.stringify(db.voluntarios));}catch(e){}}
+async function saveCartas(){try{await window.storage.set(KEYS.cartas,JSON.stringify(db.cartas));}catch(e){}}
+async function saveAsist(){try{await window.storage.set(KEYS.asist,JSON.stringify(db.asistencias));}catch(e){}}
+
+function updateCounters(){
+  document.getElementById('cnt-cartas').textContent=db.cartas.length;
+  document.getElementById('cnt-asist').textContent=db.asistencias.length;
+  document.getElementById('cnt-vols').textContent=db.voluntarios.length;
+}
+
+function goTo(s){
+  document.getElementById('home-screen').style.display='none';
+  ['cartas','asistencia','inventario','admin','admin-login'].forEach(x=>{
+    const el=document.getElementById('panel-'+x);if(el)el.style.display='none';
+  });
+  const el=document.getElementById('panel-'+s);if(el)el.style.display='block';
+  const titles={cartas:'Cartas a Parroquias',asistencia:'Asistencia del Personal',inventario:'Inventario de Voluntarios','admin-login':'Administrador',admin:'Panel Administrador'};
+  document.getElementById('subtitle').textContent=titles[s]||s;
+  if(s==='admin'){renderInv('tb-adv','q-adv');renderAdminAsist();renderAdminCartas();}
+  if(s==='cartas'){const el=document.getElementById('c-fecha');if(el&&!el.value)el.value=today();}
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('home-screen').style.display='block';
+  ['cartas','asistencia','inventario','admin','admin-login'].forEach(x=>{
+    const el=document.getElementById('panel-'+x);if(el)el.style.display='none';
+  });
+  document.getElementById('subtitle').textContent='Selecciona una sección para comenzar';
+  updateCounters();
+  window.scrollTo(0,0);
+}
+function cerrarSesion(){goHome();}
+function today(){return new Date().toISOString().split('T')[0];}
+
+function doLogin(){
+  const u=gv('log-user'),p=document.getElementById('log-pass').value;
+  if(u==='cristofonia'&&p==='sacerdote'){
+    document.getElementById('panel-admin-login').style.display='none';
+    goTo('admin');
+  }else{showMsg('msg-login','Usuario o contraseña incorrectos.','e');}
+}
+
+function stab(sec,tab,btn){
+  const maps={
+    cartas:{form:'cartas-form',list:'cartas-list'},
+    inv:{add:'inv-add',list:'inv-list'},
+    admin:{vols:'admin-vols',asist:'admin-asist',cartas:'admin-cartas'}
+  };
+  const m=maps[sec];
+  Object.values(m).forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  const target=m[tab];if(target){const el=document.getElementById(target);if(el)el.style.display='block';}
+  if(btn){btn.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');}
+}
+
+function showMsg(id,msg,type){
+  const el=document.getElementById(id);if(!el)return;
+  const cls={s:'m-s',e:'m-e',i:'m-i'};
+  const ico={s:'✓',e:'✕',i:'ℹ'};
+  el.innerHTML=`<div class="msg ${cls[type]||'m-i'}">${ico[type]||'ℹ'} ${msg}</div>`;
+  setTimeout(()=>{if(el)el.innerHTML='';},3500);
+}
+function clrF(...ids){ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});}
+function gv(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+
+function toggleOtro(){
+  const sel=document.getElementById('v-area');
+  const wrap=document.getElementById('v-otro-wrap');
+  if(sel&&wrap)wrap.style.display=sel.value==='Otro'?'block':'none';
+}
+function toggleOtroEdit(){
+  const sel=document.getElementById('em-area');
+  const wrap=document.getElementById('em-otro-wrap');
+  if(sel&&wrap)wrap.style.display=sel.value==='Otro'?'block':'none';
+}
+
+function previewFoto(input){
+  const file=input.files[0];
+  if(!file)return;
+  if(file.size>1.5*1024*1024){showMsg('msg-inv','La foto no debe superar 1MB.','e');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    fotoDataUrl=e.target.result;
+    document.getElementById('foto-preview-wrap').innerHTML=`<img src="${fotoDataUrl}" class="photo-preview" alt="foto"><p style="font-size:11px;color:var(--text3)">Haz clic para cambiar</p>`;
+  };
+  reader.readAsDataURL(file);
+}
+function resetFoto(){
+  fotoDataUrl='';
+  document.getElementById('v-foto-input').value='';
+  document.getElementById('foto-preview-wrap').innerHTML=`<div class="photo-placeholder">📷</div><p style="font-size:12px;color:var(--text3)">Haz clic para subir foto</p><p style="font-size:10px;color:var(--text3);margin-top:3px">JPG, PNG — máx. 1MB</p>`;
+}
+
+async function saveCarta(){
+  const id=gv('c-id'),par=gv('c-par'),dio=gv('c-dio'),act=gv('c-act');
+  if(!id||!par||!dio||!act){showMsg('msg-cartas','Completa los campos obligatorios (*).','e');return;}
+  if(db.cartas.find(c=>c.id===id)){showMsg('msg-cartas','Este ID ya existe.','e');return;}
+  db.cartas.push({id,parroquia:par,diocesis:dio,actividad:act,notas:gv('c-notas'),fecha:gv('c-fecha'),estado:gv('c-est')});
+  await saveCartas();updateCounters();
+  showMsg('msg-cartas','Carta registrada correctamente.','s');
+  clrF('c-id','c-par','c-dio','c-act','c-notas');
+}
+function renderCartas(){
+  const q=(gv('q-cartas')||'').toLowerCase();
+  const rows=db.cartas.filter(c=>!q||c.id.toLowerCase().includes(q)||c.parroquia.toLowerCase().includes(q)||c.diocesis.toLowerCase().includes(q));
+  const tb=document.getElementById('tb-cartas');if(!tb)return;
+  const cls={Pendiente:'b-a',Entregada:'b-g',Confirmada:'b-b'};
+  tb.innerHTML=rows.length?rows.map(c=>`<tr><td>${c.id}</td><td>${c.parroquia}</td><td>${c.diocesis}</td><td>${c.actividad}</td><td>${c.fecha||'-'}</td><td><span class="badge ${cls[c.estado]||'b-a'}">${c.estado}</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Sin registros</td></tr>';
+}
+
+async function saveVol(){
+  const id=gv('v-id'),dui=gv('v-dui'),nom=gv('v-nom'),ape=gv('v-ape');
+  if(!id||!dui||!nom||!ape){showMsg('msg-inv','Completa los campos obligatorios (*).','e');return;}
+  if(db.voluntarios.find(x=>x.id===id)){showMsg('msg-inv','Este ID ya existe.','e');return;}
+  if(db.voluntarios.find(x=>x.dui===dui)){showMsg('msg-inv','Este DUI ya está registrado.','e');return;}
+  const area=gv('v-area');
+  db.voluntarios.push({id,dui,nombres:nom,apellidos:ape,tel:gv('v-tel'),email:gv('v-email'),parroquia:gv('v-par'),area,areaOtro:area==='Otro'?gv('v-otro'):'',estado:gv('v-est'),obs:gv('v-obs'),foto:fotoDataUrl});
+  await saveVols();updateCounters();
+  showMsg('msg-inv','Voluntario guardado correctamente.','s');
+  clrF('v-id','v-dui','v-nom','v-ape','v-tel','v-email','v-par','v-obs','v-otro');
+  resetFoto();
+}
+function renderInv(tbId,qId){
+  const q=(gv(qId)||'').toLowerCase();
+  const rows=db.voluntarios.filter(x=>!q||x.id.toLowerCase().includes(q)||x.dui.includes(q)||(x.nombres+' '+x.apellidos).toLowerCase().includes(q)||x.area.toLowerCase().includes(q));
+  const tb=document.getElementById(tbId);if(!tb)return;
+  const isAdmin=tbId==='tb-adv';
+  const cls={Activo:'b-g',Inactivo:'b-a','En espera':'b-b'};
+  if(!rows.length){tb.innerHTML=`<tr><td colspan="${isAdmin?7:6}" class="empty">Sin resultados</td></tr>`;return;}
+  if(isAdmin){
+    tb.innerHTML=rows.map(x=>{
+      const av=x.foto?`<img src="${x.foto}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--g4)" alt="foto">`:`<div style="width:30px;height:30px;border-radius:50%;background:var(--g2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--g5);font-family:var(--ff-head)">${x.nombres.charAt(0)}</div>`;
+      return `<tr><td>${av}</td><td>${x.id}</td><td>${x.dui}</td><td>${x.nombres} ${x.apellidos}</td><td>${x.area==='Otro'&&x.areaOtro?x.areaOtro:x.area}</td><td><span class="badge ${cls[x.estado]||'b-a'}">${x.estado}</span></td><td><button class="btn-edit" onclick="openEdit('${x.id}')">Editar</button> <button class="btn-d" onclick="delVol('${x.id}')">✕</button></td></tr>`;
+    }).join('');
+  }else{
+    tb.innerHTML=rows.map(x=>`<tr><td>${x.id}</td><td>${x.dui}</td><td>${x.nombres} ${x.apellidos}</td><td>${x.area==='Otro'&&x.areaOtro?x.areaOtro:x.area}</td><td>${x.parroquia||'-'}</td><td><span class="badge ${cls[x.estado]||'b-a'}">${x.estado}</span></td></tr>`).join('');
+  }
+}
+
+function buscarAsist(){
+  const dui=gv('asist-dui');
+  const vol=db.voluntarios.find(x=>x.dui===dui);
+  const res=document.getElementById('asist-result');
+  if(!vol){showMsg('msg-asist','DUI no encontrado en el sistema.','e');res.style.display='none';asistDui=null;return;}
+  asistDui=dui;
+  const av=vol.foto?`<img src="${vol.foto}" class="vol-avatar" alt="foto">`:`<div class="vol-avatar-ph">${vol.nombres.charAt(0)}</div>`;
+  document.getElementById('asist-volcard').innerHTML=`${av}<div class="vol-info"><h4>${vol.nombres} ${vol.apellidos}</h4><p>DUI: ${vol.dui} &nbsp;·&nbsp; ID: ${vol.id} &nbsp;·&nbsp; Área: ${vol.area==='Otro'&&vol.areaOtro?vol.areaOtro:vol.area}</p><p>Parroquia: ${vol.parroquia||'N/A'} &nbsp;·&nbsp; Estado: ${vol.estado}</p></div>`;
+  document.getElementById('asist-fecha').value=today();
+  renderAsistH(dui);
+  res.style.display='block';
+}
+function renderAsistH(dui){
+  const rows=db.asistencias.filter(a=>a.dui===dui);
+  const tb=document.getElementById('tb-asist-h');if(!tb)return;
+  tb.innerHTML=rows.length?rows.map(a=>`<tr><td>${a.fecha}</td><td>${a.evento}</td><td>${a.entrada||'-'}</td><td>${a.salida||'-'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Sin asistencias registradas</td></tr>';
+}
+async function guardarAsist(){
+  if(!asistDui){showMsg('msg-asist','Primero verifica un DUI.','e');return;}
+  const fecha=gv('asist-fecha'),ev=gv('asist-ev');
+  if(!fecha||!ev){showMsg('msg-asist','Completa fecha y actividad.','e');return;}
+  db.asistencias.push({dui:asistDui,fecha,evento:ev,entrada:gv('asist-ent'),salida:gv('asist-sal')});
+  await saveAsist();updateCounters();
+  showMsg('msg-asist','Asistencia registrada.','s');
+  renderAsistH(asistDui);
+  clrF('asist-ev','asist-ent','asist-sal');
+}
+function searchAdmAsist(){
+  const q=gv('q-adm-asist').toLowerCase();
+  const found=document.getElementById('adm-asist-found');
+  if(!q){found.style.display='none';admAsistDui=null;return;}
+  const vol=db.voluntarios.find(x=>x.dui.includes(q)||x.id.toLowerCase().includes(q)||(x.nombres+' '+x.apellidos).toLowerCase().includes(q));
+  if(!vol){found.style.display='none';admAsistDui=null;return;}
+  admAsistDui=vol.dui;
+  const av=vol.foto?`<img src="${vol.foto}" class="vol-avatar" alt="foto">`:`<div class="vol-avatar-ph">${vol.nombres.charAt(0)}</div>`;
+  document.getElementById('adm-asist-card').innerHTML=`${av}<div class="vol-info"><h4>${vol.nombres} ${vol.apellidos}</h4><p>DUI: ${vol.dui} &nbsp;·&nbsp; ID: ${vol.id} &nbsp;·&nbsp; Área: ${vol.area==='Otro'&&vol.areaOtro?vol.areaOtro:vol.area}</p></div>`;
+  document.getElementById('aa-fecha').value=today();
+  found.style.display='block';
+}
+async function guardarAsistAdmin(){
+  if(!admAsistDui)return;
+  const fecha=gv('aa-fecha'),ev=gv('aa-ev');
+  if(!fecha||!ev){showMsg('msg-admin','Completa fecha y actividad.','e');return;}
+  db.asistencias.push({dui:admAsistDui,fecha,evento:ev,entrada:gv('aa-ent'),salida:gv('aa-sal')});
+  await saveAsist();updateCounters();
+  showMsg('msg-admin','Asistencia registrada.','s');
+  renderAdminAsist();clrF('aa-ev','aa-ent','aa-sal');
+}
+function renderAdminAsist(){
+  const tb=document.getElementById('tb-adm-asist');if(!tb)return;
+  if(!db.asistencias.length){tb.innerHTML='<tr><td colspan="7" class="empty">Sin registros</td></tr>';return;}
+  tb.innerHTML=db.asistencias.map((a,i)=>{
+    const vol=db.voluntarios.find(x=>x.dui===a.dui);
+    return `<tr><td>${a.dui}</td><td>${vol?vol.nombres+' '+vol.apellidos:'-'}</td><td>${a.fecha}</td><td>${a.evento}</td><td>${a.entrada||'-'}</td><td>${a.salida||'-'}</td><td><button class="btn-d" onclick="delAsist(${i})">✕</button></td></tr>`;
+  }).join('');
+}
+async function delAsist(i){if(confirm('¿Eliminar esta asistencia?')){db.asistencias.splice(i,1);await saveAsist();updateCounters();renderAdminAsist();}}
+function renderAdminCartas(){
+  const tb=document.getElementById('tb-adm-cartas');if(!tb)return;
+  const cls={Pendiente:'b-a',Entregada:'b-g',Confirmada:'b-b'};
+  tb.innerHTML=db.cartas.length?db.cartas.map((c,i)=>`<tr><td>${c.id}</td><td>${c.parroquia}</td><td>${c.diocesis}</td><td>${c.actividad}</td><td><span class="badge ${cls[c.estado]||'b-a'}">${c.estado}</span></td><td><button class="btn-edit" onclick="openEditCarta(${i})">Editar</button> <button class="btn-d" onclick="delCarta(${i})">✕</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Sin registros</td></tr>';
+}
+async function delCarta(i){if(confirm('¿Eliminar esta carta?')){db.cartas.splice(i,1);await saveCartas();updateCounters();renderAdminCartas();}}
+async function delVol(id){if(confirm('¿Eliminar este voluntario? También se eliminarán sus asistencias.')){db.voluntarios=db.voluntarios.filter(x=>x.id!==id);db.asistencias=db.asistencias.filter(a=>{const v=db.voluntarios.find(x=>x.dui===a.dui);return v!=null;});await Promise.all([saveVols(),saveAsist()]);updateCounters();renderInv('tb-adv','q-adv');}}
+
+function openEdit(id){
+  const x=db.voluntarios.find(v=>v.id===id);if(!x)return;
+  editTarget={type:'vol',id};
+  document.getElementById('modal-t').textContent='Editar Voluntario';
+  const ao=['Logística','Atención al público','Comunicaciones','Salud','Educación','Otro'].map(o=>`<option${x.area===o?' selected':''}>${o}</option>`).join('');
+  const eo=['Activo','Inactivo','En espera'].map(o=>`<option${x.estado===o?' selected':''}>${o}</option>`).join('');
+  const fotoSection=x.foto?`<img src="${x.foto}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--g4);display:block;margin-bottom:8px">`:'';
+  document.getElementById('modal-body').innerHTML=`
+    <div class="fg c2"><div class="fld"><label>ID</label><input id="em-id" value="${x.id}" readonly style="opacity:.6"></div><div class="fld"><label>DUI</label><input id="em-dui" value="${x.dui}"></div></div>
+    <div class="fg c2"><div class="fld"><label>Nombres</label><input id="em-nom" value="${x.nombres}"></div><div class="fld"><label>Apellidos</label><input id="em-ape" value="${x.apellidos}"></div></div>
+    <div class="fg c2"><div class="fld"><label>Teléfono</label><input id="em-tel" value="${x.tel}"></div><div class="fld"><label>Email</label><input id="em-email" value="${x.email}"></div></div>
+    <div class="fg c2"><div class="fld"><label>Parroquia</label><input id="em-par" value="${x.parroquia}"></div><div class="fld"><label>Estado</label><select id="em-est">${eo}</select></div></div>
+    <div class="fg c2"><div class="fld"><label>Área</label><select id="em-area" onchange="toggleOtroEdit()">${ao}</select></div><div class="fld" id="em-otro-wrap" style="display:${x.area==='Otro'?'block':'none'}"><label>Especificar</label><input id="em-otro" value="${x.areaOtro||''}"></div></div>
+    <div class="fg"><div class="fld"><label>Foto</label><div style="display:flex;align-items:center;gap:12px">${fotoSection}<div><label style="background:var(--warm);border:1px solid var(--border);border-radius:var(--rs);padding:6px 12px;font-size:12px;cursor:pointer;display:inline-block">Cambiar foto<input type="file" accept="image/*" style="display:none" onchange="updateFotoEdit(this,'${id}')"></label></div></div></div></div>
+    <div class="fg"><div class="fld"><label>Observaciones</label><textarea id="em-obs">${x.obs}</textarea></div></div>`;
+  document.getElementById('modal-bg').style.display='flex';
+}
+function updateFotoEdit(input,id){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const x=db.voluntarios.find(v=>v.id===id);
+    if(x)x.foto=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function openEditCarta(i){
+  const c=db.cartas[i];editTarget={type:'carta',i};
+  document.getElementById('modal-t').textContent='Editar Carta';
+  const eo=['Pendiente','Entregada','Confirmada'].map(o=>`<option${c.estado===o?' selected':''}>${o}</option>`).join('');
+  document.getElementById('modal-body').innerHTML=`
+    <div class="fg c2"><div class="fld"><label>ID</label><input id="em-cid" value="${c.id}" readonly style="opacity:.6"></div><div class="fld"><label>Parroquia</label><input id="em-cpar" value="${c.parroquia}"></div></div>
+    <div class="fg c2"><div class="fld"><label>Diócesis</label><input id="em-cdio" value="${c.diocesis}"></div><div class="fld"><label>Actividad</label><input id="em-cact" value="${c.actividad}"></div></div>
+    <div class="fg c2"><div class="fld"><label>Fecha</label><input type="date" id="em-cfec" value="${c.fecha}"></div><div class="fld"><label>Estado</label><select id="em-cest">${eo}</select></div></div>`;
+  document.getElementById('modal-bg').style.display='flex';
+}
+async function saveEdit(){
+  if(!editTarget)return;
+  if(editTarget.type==='vol'){
+    const x=db.voluntarios.find(v=>v.id===editTarget.id);
+    x.dui=gv('em-dui');x.nombres=gv('em-nom');x.apellidos=gv('em-ape');x.tel=gv('em-tel');x.email=gv('em-email');x.parroquia=gv('em-par');x.estado=gv('em-est');x.area=gv('em-area');x.areaOtro=gv('em-otro');x.obs=gv('em-obs');
+    await saveVols();renderInv('tb-adv','q-adv');
+  }else{
+    const c=db.cartas[editTarget.i];
+    c.parroquia=gv('em-cpar');c.diocesis=gv('em-cdio');c.actividad=gv('em-cact');c.fecha=gv('em-cfec');c.estado=gv('em-cest');
+    await saveCartas();renderAdminCartas();
+  }
+  closeModal();showMsg('msg-admin','Cambios guardados.','s');
+}
+function closeModal(){document.getElementById('modal-bg').style.display='none';editTarget=null;}
+document.getElementById('modal-bg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function printPDF(section){
+  let title='',rows=[],headers=[];
+  if(section==='cartas'||section==='admin-cartas'){
+    title='Reporte de Cartas a Parroquias';
+    headers=['ID','Parroquia','Diócesis','Actividad','Fecha','Estado'];
+    rows=db.cartas.map(c=>[c.id,c.parroquia,c.diocesis,c.actividad,c.fecha||'-',c.estado]);
+  }else if(section==='asistencia'||section==='admin-asist'){
+    title='Reporte de Asistencias';
+    headers=['DUI','Voluntario','Fecha','Actividad','Entrada','Salida'];
+    rows=db.asistencias.map(a=>{const v=db.voluntarios.find(x=>x.dui===a.dui);return[a.dui,v?v.nombres+' '+v.apellidos:'-',a.fecha,a.evento,a.entrada||'-',a.salida||'-'];});
+  }else{
+    title='Inventario de Voluntarios';
+    headers=['ID','DUI','Nombre','Área','Parroquia','Estado'];
+    rows=db.voluntarios.map(x=>[x.id,x.dui,x.nombres+' '+x.apellidos,x.area==='Otro'&&x.areaOtro?x.areaOtro:x.area,x.parroquia||'-',x.estado]);
+  }
+  if(!rows.length){alert('No hay datos para exportar.');return;}
+  const now=new Date().toLocaleDateString('es-SV',{year:'numeric',month:'long',day:'numeric'});
+  const trs=rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  const ths=headers.map(h=>`<th>${h}</th>`).join('');
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;padding:32px;font-size:12px;color:#1a1a18;background:#f8f5ef}
+    .header{background:#0a3d2e;color:#fff;padding:20px 24px;border-radius:10px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+    .header h1{font-size:17px;font-weight:500;letter-spacing:.2px}.header p{font-size:11px;opacity:.6;margin-top:3px}
+    .date{font-size:11px;opacity:.5}
+    .summary{display:flex;gap:12px;margin-bottom:20px}
+    .sum-card{background:#fff;border:1px solid #e0ddd6;border-radius:8px;padding:12px 16px;flex:1}
+    .sum-card .n{font-size:22px;font-weight:500;color:#0a3d2e}.sum-card .l{font-size:10px;color:#7a7a70;margin-top:2px}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e0ddd6}
+    th{background:#0a3d2e;color:rgba(255,255,255,.7);padding:9px 10px;text-align:left;font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+    td{padding:8px 10px;border-bottom:1px solid #f0ece4;color:#1a1a18}tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:#fafaf7}
+    @media print{body{background:#fff;padding:16px}.header{-webkit-print-color-adjust:exact;print-color-adjust:exact}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body>
+    <div class="header"><div><h1>${title}</h1><p>Sistema de Gestión de Voluntarios</p></div><div class="date">${now}</div></div>
+    <div class="summary"><div class="sum-card"><div class="n">${rows.length}</div><div class="l">Total de registros</div></div></div>
+    <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+  </body></html>`;
+  const win=window.open('','_blank');
+  if(win){win.document.write(html);win.document.close();setTimeout(()=>win.print(),500);}
+  else alert('Activa las ventanas emergentes para imprimir el PDF.');
+}
+
+loadDB();
+</script>
